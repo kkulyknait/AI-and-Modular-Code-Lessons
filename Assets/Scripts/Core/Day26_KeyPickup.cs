@@ -1,0 +1,1 @@
+using UnityEngine;public class Day26_KeyPickup:MonoBehaviour{private void OnTriggerEnter(Collider other){var c=other.GetComponentInParent<Day26_AgentContext>();if(c==null)return;c.HasKey=true;gameObject.SetActive(false);}}

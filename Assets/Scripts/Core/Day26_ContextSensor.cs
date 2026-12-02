@@ -1,0 +1,4 @@
+using UnityEngine;
+[RequireComponent(typeof(Day26_AgentContext))]
+public class Day26_ContextSensor : MonoBehaviour
+{[SerializeField]private float detectionDistance=.75f;[SerializeField]private float sensorRadius=.3f;[SerializeField]private float sensorHeight=.5f;[SerializeField]private LayerMask blockingMask;private Day26_AgentContext context;private void Awake(){context=GetComponent<Day26_AgentContext>();}public void RefreshAvailableDirections(){context.ClearAvailableDirections();Add(transform.forward);Add(transform.right);Add(-transform.forward);Add(-transform.right);}private void Add(Vector3 d){Vector3 o=transform.position+Vector3.up*sensorHeight;if(!Physics.SphereCast(o,sensorRadius,d.normalized,out RaycastHit hit,detectionDistance,blockingMask,QueryTriggerInteraction.Collide))context.AddAvailableDirection(d);}}

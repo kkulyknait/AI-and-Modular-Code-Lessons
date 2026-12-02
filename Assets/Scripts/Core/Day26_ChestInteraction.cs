@@ -1,0 +1,1 @@
+using UnityEngine;public class Day26_ChestInteraction:MonoBehaviour{public bool IsOpen{get;private set;}private void OnTriggerEnter(Collider other){if(IsOpen)return;var c=other.GetComponentInParent<Day26_AgentContext>();if(c==null||!c.HasKey)return;IsOpen=true;c.HasKey=false;c.IsChestOpen=true;}}
