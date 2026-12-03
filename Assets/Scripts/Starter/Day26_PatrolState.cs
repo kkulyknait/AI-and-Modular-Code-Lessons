@@ -19,6 +19,7 @@ public class Day26_PatrolState:Day26_AgentState
         if(agent.Context.VisibleKey != null)
         {
             agent.TransitionTo(agent.ChaseKeyState, "Key is visible");
+            return;
         }
         if(!agent.Navigation.HasReachedNavigationGoal())
         {

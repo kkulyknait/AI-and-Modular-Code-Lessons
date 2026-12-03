@@ -52,6 +52,7 @@ public class Day26_StateController:MonoBehaviour
         }
         CurrentState = next;
         Day26_StateDebug.LogTransition(PreviousStateName, CurrentState.Name, reason);
-            
+
+        CurrentState.Enter();
     }
 }
